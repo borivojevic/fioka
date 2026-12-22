@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <!-- Behind the drawer in pictures. Our own drawing, so it can be used anywhere. -->
+  <rect width="1600" height="1200" fill="#f2a27c"/>
+  <path d="M0 0H1600V210C1290 270 1050 150 720 220S220 260 0 195Z" fill="#c9788a"/>
+  <path d="M0 0H1600V92C1250 150 950 55 600 118S180 125 0 84Z" fill="#8f5f86"/>
+  <circle cx="1130" cy="520" r="104" fill="#ffe0a8"/>
+  <path d="M0 646L180 550L340 622L580 468L800 618L1000 540L1230 646L1410 556L1600 636V1200H0Z" fill="#a8606f"/>
+  <path d="M0 770L240 688L460 764L700 646L940 778L1180 700L1400 798L1600 726V1200H0Z" fill="#6b4663"/>
+  <path d="M0 908C260 826 480 880 740 842S1240 894 1600 812V1200H0Z" fill="#3b3454"/>
+  <path d="M0 1058C320 976 600 1044 900 1004S1390 990 1600 962V1200H0Z" fill="#1f2340"/>
+</svg>

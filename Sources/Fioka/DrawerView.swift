@@ -57,7 +57,7 @@ struct DrawerView: View {
     private var search: some View {
         TextField("", text: $model.query, prompt: Text("Search every Space").foregroundStyle(Color.quiet))
             .textFieldStyle(.plain)
-            .font(.system(size: 15))
+            .font(.system(size: 15, weight: .regular))
             .foregroundStyle(Color.ink)
             .focused($isSearchFocused)
             .padding(.horizontal, 18)

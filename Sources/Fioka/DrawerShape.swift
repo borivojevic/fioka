@@ -22,8 +22,8 @@ struct DrawerShape: Shape {
         let full = rect.height - 2 * DrawerMetrics.innerCorner
         let lead = 1 - pow(1 - min(open, 1), 2)
         let height = DrawerMetrics.handle.height + (full - DrawerMetrics.handle.height) * lead
-        let inner = min(DrawerMetrics.innerCorner, width)
         let outer = min(DrawerMetrics.outerCorner, width / 2)
+        let inner = min(DrawerMetrics.innerCorner, width - outer) // never into the outer corner while it's narrow
         let (left, right) = (rect.minX, rect.minX + width)
         let (top, bottom) = (rect.midY - height / 2, rect.midY + height / 2)
 
