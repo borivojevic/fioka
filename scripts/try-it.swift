@@ -118,7 +118,7 @@ check("use-10-click-elsewhere", isOpen: false)
 // Another app keeps the keyboard while the drawer opens by the edge, and gets it back after the shortcut.
 let note = FileManager.default.temporaryDirectory.appending(path: "note.txt")
 try! "".write(to: note, atomically: true, encoding: .utf8)
-NSWorkspace.shared.open([note], withApplicationAt: URL(filePath: "/System/Applications/TextEdit.app"), configuration: .init())
+NSWorkspace.shared.open([note], withApplicationAt: URL(filePath: "/System/Applications/TextEdit.app"), configuration: NSWorkspace.OpenConfiguration()) { _, _ in }
 wait(6)
 type("before ")
 move(0, middle)

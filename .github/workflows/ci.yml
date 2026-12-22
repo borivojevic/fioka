@@ -54,7 +54,7 @@ jobs:
 
       # The latest pictures, easy to look at on GitHub. One commit, replaced every time.
       - name: Put the pictures on the pictures branch
-        if: github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           cd build/pictures
           git init -q -b pictures
