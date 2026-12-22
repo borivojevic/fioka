@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "openspec/**"]
+  pull_request:
+    paths-ignore: ["**.md", "openspec/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: swift test
+
+      - name: Build the app
+        run: scripts/build-app.sh
+
+      - name: Draw the drawer
+        run: build/Fioka.app/Contents/MacOS/Fioka --snapshots build/pictures
+
+      # Starts it for real and looks at the screen: catches what the drawings can't, like the window's place.
+      - name: Open it on a Mac desktop
+        run: |
+          open build/Fioka.app --args --open
+          sleep 5
+          pgrep -x Fioka
+          screencapture -x build/pictures/desktop.png || echo "::warning::no screenshot"
+
+      - name: Pack the app
+        run: ditto -c -k --keepParent build/Fioka.app build/Fioka.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fioka
+          path: build/Fioka.zip
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: build/pictures

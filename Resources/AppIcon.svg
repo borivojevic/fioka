@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- A Mac's screen edge with the drawer open: the bezel on the left, three Spaces inside. -->
+  <defs><clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="#f2a27c"/>
+    <path d="M100 100H924V330C790 390 690 270 540 330S250 390 100 310Z" fill="#c9788a"/>
+    <circle cx="768" cy="520" r="86" fill="#ffe0a8"/>
+    <path d="M100 760C260 650 380 730 520 680S780 640 924 560V924H100Z" fill="#6b4663"/>
+    <path d="M100 850C280 760 420 830 600 780S820 750 924 700V924H100Z" fill="#1f2340"/>
+    <path d="M100 100H176V216Q176 284 244 284H530Q606 284 606 360V664Q606 740 530 740H244Q176 740 176 808V924H100Z" fill="#000"/>
+    <rect x="232" y="362" width="292" height="72" rx="36" fill="#8ab8ff"/>
+    <rect x="232" y="476" width="220" height="72" rx="36" fill="#ff9f7d"/>
+    <rect x="232" y="590" width="256" height="72" rx="36" fill="#dbe27a"/>
+  </g>
+</svg>
