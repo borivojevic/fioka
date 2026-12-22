@@ -120,23 +120,26 @@ let note = FileManager.default.temporaryDirectory.appending(path: "note.txt")
 try! "".write(to: note, atomically: true, encoding: .utf8)
 NSWorkspace.shared.open([note], withApplicationAt: URL(filePath: "/System/Applications/TextEdit.app"), configuration: NSWorkspace.OpenConfiguration()) { _, _ in }
 wait(6)
-type("before ")
+type("before the drawer ")
 move(0, middle)
 wait(1.2)
-type("during ")
+type("during the drawer ")
 check("use-11-typing-elsewhere", isOpen: true)
 move(700, 700)
 wait(1.5)
-press(hotkey.0, hotkey.1)
-wait(0.8)
-press(hotkey.0, hotkey.1)
-wait(1)
-type("after")
+for word in ["after the first ", "after the second ", "after the third"] {
+    press(hotkey.0, hotkey.1)
+    wait(0.8)
+    press(hotkey.0, hotkey.1)
+    wait(1)
+    type(word)
+}
 press(1, .maskCommand) // ⌘S
 wait(1.5)
 check("use-12-keyboard-returned", isOpen: false)
 let written = (try? String(contentsOf: note, encoding: .utf8)) ?? ""
-let kept = written == "before during after"
+// TextEdit capitalizes the first letter.
+let kept = written.lowercased() == "before the drawer during the drawer after the first after the second after the third"
 if !kept { failures += 1 }
 print("\(kept ? "ok  " : "FAIL") the other app got: \(written.debugDescription)")
 
