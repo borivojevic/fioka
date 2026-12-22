@@ -69,13 +69,24 @@ func picture(_ name: String) -> NSBitmapImageRep {
 }
 
 /// The drawer is the only pure black thing on the desktop: look just inside its right edge.
-func check(_ name: String, isOpen expected: Bool) {
-    let image = picture(name)
+func isDrawerOpen(_ image: NSBitmapImageRep) -> Bool {
     let scale = CGFloat(image.pixelsWide) / screen.width
     let color = image.colorAt(x: Int(345 * scale), y: Int(middle * scale))!.usingColorSpace(.sRGB)!
-    let isOpen = color.redComponent + color.greenComponent + color.blueComponent < 0.02
+    return color.redComponent + color.greenComponent + color.blueComponent < 0.02
+}
+
+/// CI's Mac is sometimes slow to react, so this looks again for up to 5 seconds and says when it had to wait.
+func check(_ name: String, isOpen expected: Bool) {
+    let start = Date()
+    var isOpen = isDrawerOpen(picture(name))
+    let wasLate = isOpen != expected
+    while isOpen != expected, Date().timeIntervalSince(start) < 5 {
+        wait(0.2)
+        isOpen = isDrawerOpen(picture(name))
+    }
     if isOpen != expected { failures += 1 }
-    print("\(isOpen == expected ? "ok  " : "FAIL") \(name): drawer is \(isOpen ? "open" : "closed")")
+    let late = wasLate && isOpen == expected ? String(format: ", %.1f s late", Date().timeIntervalSince(start)) : ""
+    print("\(isOpen == expected ? "ok  " : "FAIL") \(name): drawer is \(isOpen ? "open" : "closed")\(late)")
 }
 
 let hotkey: (CGKeyCode, CGEventFlags) = (3, [.maskControl, .maskAlternate]) // ⌃⌥F
