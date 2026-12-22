@@ -5,7 +5,7 @@ context: |
   of the screen. It looks like part of the bezel and grows out of it.
   Arc shut down in December 2026. I moved my bookmarks to Raindrop, which has folders but not Arc's Spaces.
   Raindrop's groups become Spaces, its collections become folders, and Raindrop keeps doing storage and sync.
-  Built for myself first. No launch or pricing plans: Pan Heroes has priority for evenings and decisions.
+  Built for myself first. No launch or pricing plans.
   Native Swift, macOS 14 or newer, no dependencies. Runs on my Mac (Apple M1 Pro).
   Inspired by Arcmark (github.com/Geek-1001/arcmark, MIT). None of its code is used so far. If any is copied,
   keep its copyright notice.
