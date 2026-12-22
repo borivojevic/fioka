@@ -1,0 +1,40 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish that version. The app isn't notarized (see ROADMAP.md, Milestone 5).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check that the tag matches the app's version
+        run: |
+          version="$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but Resources/Info.plist says $version"
+            exit 1
+          fi
+
+      - name: Test
+        run: swift test
+
+      - name: Build the app
+        run: scripts/build-app.sh
+
+      - name: Pack the app
+        run: ditto -c -k --keepParent build/Fioka.app build/Fioka.zip
+
+      - name: Publish the release
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/Fioka.zip --verify-tag --title "Fioka ${GITHUB_REF_NAME#v}" \
+            --generate-notes --notes "Needs an Apple silicon Mac with macOS 14 or newer. macOS blocks it the first time: see [Install it](https://github.com/$GITHUB_REPOSITORY#install-it)."
+        env:
+          GH_TOKEN: ${{ github.token }}

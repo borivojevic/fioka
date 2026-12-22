@@ -11,7 +11,26 @@ drawer.
 
 ## Status: Milestones 1 and 2 built, not yet tried by hand
 
-## Run it
+## Install it
+
+Needs an Apple silicon Mac with macOS 14 or newer.
+
+1. Download `Fioka.zip` from the [latest release](https://github.com/borivojevic/fioka/releases/latest), unzip it
+   and drag Fioka to Applications.
+2. Open it. macOS blocks it the first time, because it isn't notarized by Apple.
+3. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**.
+
+Or, instead of steps 2 and 3, take off the download mark in the terminal and open it normally:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Fioka.app
+```
+
+After an update, macOS may block it once more and ask again for access to your Raindrop token in the keychain.
+
+There's no Dock icon: quit from the gear at the bottom of the drawer.
+
+## Build it
 
 Needs macOS 14 or newer and Xcode 16 or newer (or its command line tools).
 
@@ -20,10 +39,11 @@ scripts/run.sh
 ```
 
 This builds `build/Fioka.app`, starts it and opens the drawer. To keep it, drag the app to Applications.
-There's no Dock icon: quit from the gear at the bottom of the drawer.
 
-No Xcode? Every CI run on GitHub attaches a built `Fioka` app. macOS blocks it the first time because it isn't
-signed yet: allow it under System Settings → Privacy & Security.
+## Release it
+
+Set the new version in `Resources/Info.plist` and commit it. Then push a tag with the same version, such as `v0.1.0`:
+GitHub tests and builds the app, and publishes it as a release with `Fioka.zip` attached.
 
 ## Using it
 
@@ -77,3 +97,7 @@ swift test
 CI also draws the drawer in every state, then starts the app on a Mac desktop and uses it: pushes the edge, presses
 ⌃⌥F, searches, swipes, clicks away and types in another app (`scripts/try-it.swift`). The latest pictures are on the
 [`pictures`](../../tree/pictures) branch.
+
+## License
+
+[MIT](LICENSE)

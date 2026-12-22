@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/Fioka.app. Signed ad hoc: fine on this Mac, not for giving to others (see ROADMAP.md, Milestone 5).
+# Builds build/Fioka.app. Signed ad hoc: opens on this Mac, but others have to allow it first (see README.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

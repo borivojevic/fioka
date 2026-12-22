@@ -12,7 +12,8 @@ Status values: Not started · In progress · Done
 | 4 | The Arc feeling | Choose from what those two weeks show: site icons, a browser or profile per Space, saving by dropping a link, live tabs. | Not started | — |
 | 5 | Signed release | Download Fioka from fioka.borimir.com on another Mac and open it without a warning. | Not started | — |
 
-Milestone 5 needs an Apple Developer account for signing and notarizing.
+Milestone 5 needs an Apple Developer account for signing and notarizing. Until then, GitHub releases carry an app that
+macOS blocks until you allow it.
 
 ## Log
 
