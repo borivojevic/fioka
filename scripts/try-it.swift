@@ -36,6 +36,7 @@ func type(_ text: String) {
         for down in [true, false] {
             let event = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: down)!
             var letter = letter
+            event.flags = [] // or it still counts the shortcut's ⌃⌥ as held down
             event.keyboardSetUnicodeString(stringLength: 1, unicodeString: &letter)
             event.post(tap: .cghidEventTap)
         }
