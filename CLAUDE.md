@@ -11,6 +11,9 @@ in Spaces the way Arc did it. Read `openspec/config.yaml` for product context an
 - `build/Fioka.app/Contents/MacOS/Fioka --snapshots build/pictures`: draw the drawer without opening it.
   Look at these pictures after any change to how it looks. CI attaches them to every run.
 
+- `scripts/try-it.swift`: uses the running app like a person would and checks the screen. It takes over the pointer
+  and keyboard, so leave it to CI.
+
 ## Workflow (OpenSpec)
 
 - One OpenSpec change per milestone (or smaller slice of one). Name changes `mN-<short-name>`.

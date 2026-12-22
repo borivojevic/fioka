@@ -74,5 +74,6 @@ Raindrop -> RaindropClient (GET only) -> Library -> library.json + DrawerModel -
 swift test
 ```
 
-CI also draws the drawer in every state and launches the app on a real Mac desktop. The pictures are attached to
-each run.
+CI also draws the drawer in every state, then starts the app on a Mac desktop and uses it: pushes the edge, presses
+⌃⌥F, searches, swipes, clicks away and types in another app (`scripts/try-it.swift`). The latest pictures are on the
+[`pictures`](../../tree/pictures) branch.

@@ -19,4 +19,4 @@ Milestone 5 needs an Apple Developer account for signing and notarizing.
 Short notes at each checkpoint: what I tried, what I learned, what's next.
 
 - 2026-12-22 — Idea, clickable mockup and name in one morning. Repo created, OpenSpec initialized.
-- 2026-12-22 — M1 and M2 built and checked on GitHub's Mac: tests, pictures and a real launch. Not yet tried by hand. Next: the M1 demo on my Mac, then connect Raindrop.
+- 2026-12-22 — M1 and M2 built. There was no Mac at hand, so GitHub's Mac used the app like a person would: the edge, ⌃⌥F, search, swiping, clicking away, and typing in another app while the drawer opens and after it closes. All of it works. Lost letters in that last check turned out to be the fake keyboard still holding ⌃⌥. Not yet tried by hand, and Raindrop only against made-up answers. The website is built in `fioka-website`. Next: the M1 demo on my Mac, then connect Raindrop.
