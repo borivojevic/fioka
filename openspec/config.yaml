@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  Fioka ("drawer" in Serbian): a native Mac app that keeps my bookmarks in a black drawer at the left edge
+  of the screen. It looks like part of the bezel and grows out of it.
+  Arc shut down in December 2026. I moved my bookmarks to Raindrop, which has folders but not Arc's Spaces.
+  Raindrop's groups become Spaces, its collections become folders, and Raindrop keeps doing storage and sync.
+  Built for myself first. No launch or pricing plans: Pan Heroes has priority for evenings and decisions.
+  Native Swift, macOS 14 or newer, no dependencies. Runs on my Mac (Apple M1 Pro).
+  Inspired by Arcmark (github.com/Geek-1001/arcmark, MIT). None of its code is used so far. If any is copied,
+  keep its copyright notice.
+  Work follows ROADMAP.md: one OpenSpec change per milestone, each ending in a demo.
+
+rules:
+  proposal:
+    - Tie the change to a milestone in ROADMAP.md and state its demo ("done when I can...")
+    - Always state what is out of scope
+  tasks:
+    - Keep tasks small enough to finish in one sitting
+    - End with a task to try the demo and note what I learned

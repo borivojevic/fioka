@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Turns two-finger scroll events into moves between Spaces, and leaves up-and-down scrolling alone.
